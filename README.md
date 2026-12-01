@@ -57,7 +57,7 @@ Voraussetzung: Node.js ≥ 22.
 
 - Neue Stelle: PDF in `public/stellen/` ablegen, Eintrag in `src/data/news.ts` (`jobs`) kopieren und anpassen. Liste und Zähler im Footer passen sich automatisch an.
 - Stelle besetzt: Eintrag löschen und PDF entfernen.
-- Fehlt ein PDF, erscheint die Stelle ohne Link; der Build meldet `[stellen] PDF fehlt`.
+- Fehlt ein PDF, meldet der Build `[stellen] PDF nicht gefunden` (der Link bleibt trotzdem bestehen).
 - Weiterleitungen (`astro.config.mjs`): `/aktuelles/` → `/news/`, alte WordPress-Adresse `/ueber-berger-boiler-service/offene-stellen/` → `/offene-stellen/`.
 
 ## Konventionen
