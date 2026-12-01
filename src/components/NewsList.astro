@@ -1,0 +1,152 @@
+---
+/** News-Liste (helle Fläche, Einträge mit Bild, Datum, Titel, Anriss). Daten: src/data/news.ts */
+import Photo from './Photo.astro';
+import Copy from './Copy.astro';
+import { news } from '../data/news';
+---
+
+<section class="news" aria-label="News">
+  {news.length === 0 && <p class="news__empty">Zurzeit gibt es keine Neuigkeiten.</p>}
+  <ul class="news__list">
+    {
+      news.map((n) => {
+        const Tag = n.href ? 'a' : 'div';
+        return (
+          <li>
+            <Tag class="news__item" href={n.href}>
+              <div class="news__img">
+                <Photo image={n.image} alt={n.imageAlt} sizes="(min-width: 900px) 260px, 96px" widths={[200, 400, 600]} />
+              </div>
+              <div class="news__text">
+                <span class="news__date">
+                  <Copy text={n.date} />
+                </span>
+                <h2 class="news__title">
+                  <Copy text={n.title} />
+                </h2>
+                <p class="news__teaser">
+                  <Copy text={n.teaser} />
+                </p>
+              </div>
+            </Tag>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .news {
+    margin: 0 var(--gutter-tiles);
+    padding: 12px;
+    border-radius: var(--r-tile);
+    background: var(--c-surface-tint);
+  }
+
+  .news__empty {
+    padding: 20px;
+    color: var(--c-text-muted);
+  }
+
+  .news__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .news__item {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 28px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--c-ink);
+    transition: box-shadow 0.2s;
+  }
+
+  a.news__item:hover {
+    color: var(--c-ink);
+    box-shadow: 0 4px 16px rgba(30, 26, 38, 0.08);
+  }
+
+  .news__img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .news__text {
+    max-width: 680px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 6px 0;
+  }
+
+  .news__date {
+    font: 500 13px var(--font-mono);
+    color: #6b6478;
+  }
+
+  .news__title {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .news__teaser {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--c-text-muted);
+  }
+
+  @media (max-width: 899.98px) {
+    .news {
+      padding: 8px;
+    }
+
+    .news__list {
+      gap: 6px;
+    }
+
+    .news__item {
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .news__img {
+      aspect-ratio: 1;
+      border-radius: 8px;
+    }
+
+    .news__text {
+      justify-content: flex-start;
+      gap: 4px;
+      padding: 2px 0;
+    }
+
+    .news__date {
+      font-size: 12px;
+    }
+
+    .news__title {
+      font-size: 16px;
+      letter-spacing: 0;
+    }
+
+    .news__teaser {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+  }
+</style>

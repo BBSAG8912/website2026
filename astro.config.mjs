@@ -8,4 +8,9 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
+  // Alte Adressen weiterleiten (frühere Seite «Aktuelles» und alte WordPress-Seite)
+  redirects: {
+    '/aktuelles': '/news/',
+    '/ueber-berger-boiler-service/offene-stellen': '/offene-stellen/',
+  },
 });

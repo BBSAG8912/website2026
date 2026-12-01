@@ -1,0 +1,41 @@
+---
+/** Offene Stellen (früher Teil von «Aktuelles»): Stellen als PDF | Spontanbewerbung. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import JobList from '../components/JobList.astro';
+import ActionTile from '../components/ActionTile.astro';
+import { company, routes } from '../data/site';
+
+const applyHref = `mailto:${company.hrEmail}?subject=${encodeURIComponent('Bewerbung')}`;
+---
+
+<BaseLayout title="Offene Stellen" description="Offene Stellen bei der Berger Boiler-Service AG in Obfelden und Bubikon.">
+  <PageIntro crumbs={[{ label: 'Startseite', href: routes.home }, { label: 'Offene Stellen' }]} title="Offene Stellen" layout="stacked" scale="xl-long" />
+
+  <div class="cols">
+    <JobList />
+    <ActionTile
+      size="md"
+      title="Nichts Passendes dabei?"
+      text="Wir freuen uns auch über Spontanbewerbungen. Zudem bilden wir Lernende aus: als Solarinstallateur/in EFZ und als Produktionsmechaniker/in EFZ. Schicken Sie uns Ihre Unterlagen an hr@boiler-service.ch."
+      ctaLabel="Bewerben"
+      ctaHref={applyHref}
+    />
+  </div>
+</BaseLayout>
+
+<style>
+  .cols {
+    padding: 0 var(--gutter-tiles);
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: var(--gap-tiles);
+    align-items: start;
+  }
+
+  @media (max-width: 899.98px) {
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

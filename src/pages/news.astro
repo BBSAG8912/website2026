@@ -1,0 +1,12 @@
+---
+/** News (früher Teil von «Aktuelles»). Einträge in src/data/news.ts */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import NewsList from '../components/NewsList.astro';
+import { routes } from '../data/site';
+---
+
+<BaseLayout title="News" description="Neuigkeiten der Berger Boiler-Service AG – Ihr Warmwasserspezialist seit 1992.">
+  <PageIntro crumbs={[{ label: 'Startseite', href: routes.home }, { label: 'News' }]} title="News" layout="stacked" />
+  <NewsList />
+</BaseLayout>

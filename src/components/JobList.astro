@@ -1,0 +1,147 @@
+---
+/**
+ * Liste der offenen Stellen; jede Stelle öffnet ihr PDF (public/stellen/).
+ * Fehlt ein PDF, erscheint die Stelle ohne Link und der Build gibt eine Warnung aus.
+ */
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { jobs } from '../data/news';
+
+const items = jobs.map((j) => {
+  const exists = existsSync(join(process.cwd(), 'public', 'stellen', j.pdf));
+  if (!exists) console.warn(`[stellen] PDF fehlt: public/stellen/${j.pdf} («${j.title}»)`);
+  return { ...j, href: exists ? `/stellen/${j.pdf}` : undefined, meta: `${j.location} · ${j.start}` };
+});
+---
+
+<section class="jobs" aria-label="Offene Stellen">
+  <ul class="jobs__list">
+    {items.length === 0 && <li class="job job--empty">Zurzeit sind keine Stellen offen.</li>}
+    {
+      items.map((j) => {
+        const Tag = j.href ? 'a' : 'div';
+        return (
+          <li>
+            <Tag class="job" href={j.href} target={j.href ? '_blank' : undefined} rel={j.href ? 'noopener' : undefined}>
+              <div class="job__text">
+                <h2 class="job__title">
+                  {j.title}
+                  {j.href && <span class="visually-hidden"> (PDF, öffnet in neuem Fenster)</span>}
+                </h2>
+                <span class="job__meta">{j.meta}</span>
+              </div>
+              {j.href && (
+                <span class="job__arrow" aria-hidden="true">
+                  →
+                </span>
+              )}
+            </Tag>
+          </li>
+        );
+      })
+    }
+  </ul>
+</section>
+
+<style>
+  .jobs {
+    padding: 12px;
+    border: 1.5px solid var(--c-border);
+    border-radius: var(--r-tile);
+  }
+
+  .jobs__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .job {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 22px 20px;
+    border-radius: 14px;
+    color: var(--c-ink);
+    transition: background-color 0.2s;
+  }
+
+  .job--empty {
+    color: var(--c-text-muted);
+    font-size: 16px;
+  }
+
+  a.job:hover {
+    background: var(--c-surface-tint);
+    color: var(--c-ink);
+  }
+
+  .job__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .job__title {
+    font-size: 22px;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .job__meta {
+    font-size: 15px;
+    color: var(--c-text-muted);
+  }
+
+  .job__arrow {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--c-surface-tint);
+    color: var(--c-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  a.job:hover .job__arrow {
+    background: var(--c-primary);
+    color: #fff;
+  }
+
+  @media (max-width: 899.98px) {
+    .jobs {
+      padding: 8px;
+    }
+
+    .job {
+      min-height: 64px;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    .job__text {
+      gap: 2px;
+    }
+
+    .job__title {
+      font-size: 17px;
+    }
+
+    .job__meta {
+      font-size: 14px;
+    }
+
+    .job__arrow {
+      width: 36px;
+      height: 36px;
+    }
+  }
+</style>

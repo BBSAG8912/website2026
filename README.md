@@ -23,7 +23,7 @@ Voraussetzung: Node.js ≥ 22.
 | Boiler (6a) + Themenseiten Service und Entkalkung, Reparatur und Ersatz (6b) | ✅ |
 | Solar (6c), Korrosions- und Kalkschutz (6k) | ✅ |
 | Für Installateure (6d) + 4 Themenseiten (6b) | ✅ |
-| Über uns (6e), Aktuelles (6f), Kontakt (6g) | ✅ |
+| Über uns (6e), News, Offene Stellen (früher «Aktuelles», 6f), Kontakt (6g) | ✅ |
 | Formulare Service (6h), Solar (6i), Ersatzteil (6j), Kontakt – clientseitig validiert | ✅ |
 | Impressum, Datenschutz (Gerüst, Texte offen), 404 | ✅ |
 | Formular-Versand: Serverless-Funktion + E-Mail | offen (Hosting festlegen) |
@@ -39,7 +39,8 @@ Voraussetzung: Node.js ≥ 22.
 | `/solar/`, `/korrosions-und-kalkschutz/` | 6c / 6k | → `OfferPage.astro` |
 | `/installateure/` | 6d | `src/pages/installateure/index.astro` |
 | `/installateure/<thema>/` | 6b | `src/pages/installateure/[topic].astro` |
-| `/ueber-uns/`, `/aktuelles/`, `/kontakt/` | 6e / 6f / 6g | `src/pages/…` (News/Stellen in `src/data/news.ts`) |
+| `/ueber-uns/`, `/kontakt/` | 6e / 6g | `src/pages/…` |
+| `/news/`, `/offene-stellen/` | 6f (aufgeteilt) | `src/pages/news.astro`, `src/pages/offene-stellen.astro`; Daten in `src/data/news.ts`, Stellen-PDFs in `public/stellen/` |
 | `/service-anfragen/`, `/solar-anfragen/`, `/ersatzteil-anfragen/` | 6h / 6i / 6j | → `form/FormPage.astro`, Felder in `src/data/forms.ts` |
 | `/impressum/`, `/datenschutz/` | – | `src/pages/…` |
 
@@ -51,6 +52,13 @@ Voraussetzung: Node.js ≥ 22.
 - Spam: Honeypot-Feld `website` (muss leer sein) + reCAPTCHA v2 auf den drei Anfrageformularen.
 - Versand: `POST multipart/form-data` an `PUBLIC_FORM_ENDPOINT` (siehe `.env.example`). Mitgesendet wird `formular` (Name des Formulars). Erwartet HTTP 2xx → Erfolgsmeldung.
 - **Der Endpoint muss serverseitig erneut validieren**, das reCAPTCHA-Token (`g-recaptcha-response`) prüfen, den Honeypot verwerfen und die Mail an berger@boiler-service.ch senden. Ohne Endpoint zeigt das Formular einen Hinweis mit Telefon und E-Mail.
+
+## Offene Stellen pflegen
+
+- Neue Stelle: PDF in `public/stellen/` ablegen, Eintrag in `src/data/news.ts` (`jobs`) kopieren und anpassen. Liste und Zähler im Footer passen sich automatisch an.
+- Stelle besetzt: Eintrag löschen und PDF entfernen.
+- Fehlt ein PDF, erscheint die Stelle ohne Link; der Build meldet `[stellen] PDF fehlt`.
+- Weiterleitungen (`astro.config.mjs`): `/aktuelles/` → `/news/`, alte WordPress-Adresse `/ueber-berger-boiler-service/offene-stellen/` → `/offene-stellen/`.
 
 ## Konventionen
 

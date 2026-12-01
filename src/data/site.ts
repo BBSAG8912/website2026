@@ -12,6 +12,8 @@ export const company = {
     href: 'tel:0447624000',
   },
   email: 'berger@boiler-service.ch',
+  /** Bewerbungen (gemäss Stellen-PDFs) */
+  hrEmail: 'hr@boiler-service.ch',
   instagram: 'https://www.instagram.com/boiler.service/',
   locations: [
     { label: 'Hauptsitz', name: 'Obfelden', street: 'Räschstrasse 31', city: '8912 Obfelden' },
@@ -33,8 +35,8 @@ export const routes = {
   installersElysator: '/installateure/elysator-produkte/',
   installersSupport: '/installateure/serviceunterstuetzung/',
   about: '/ueber-uns/',
-  news: '/aktuelles/',
-  newsJobs: '/aktuelles/#offene-stellen',
+  news: '/news/',
+  jobs: '/offene-stellen/',
   contact: '/kontakt/',
   contactForm: '/kontakt/#kontaktformular',
   formService: '/service-anfragen/',

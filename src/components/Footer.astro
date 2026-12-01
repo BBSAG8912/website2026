@@ -7,6 +7,7 @@
 import Copy from './Copy.astro';
 import Button from './Button.astro';
 import { company, routes } from '../data/site';
+import { jobsSummary, news } from '../data/news';
 
 interface Props {
   compact?: boolean;
@@ -21,7 +22,7 @@ const {
   compact = false,
   spaceTop = 'section',
   aboutText = 'Kleiner, familiärer Betrieb aus Obfelden – seit 1992 spezialisiert auf Boiler, Solar sowie Korrosions- und Kalkschutz.',
-  newsText = 'Offene Stelle: Heizungsinstallateur/in EFZ mit Solarerfahrung.',
+  newsText = jobsSummary() || news[0]?.title || '',
 } = Astro.props;
 
 const tiles = [
@@ -71,7 +72,7 @@ const tiles = [
                         <Button href={routes.news} variant="soft" size="sm" arrow>
                           News
                         </Button>
-                        <Button href={routes.newsJobs} variant="soft" size="sm" arrow>
+                        <Button href={routes.jobs} variant="soft" size="sm" arrow>
                           Offene Stellen
                         </Button>
                       </div>
