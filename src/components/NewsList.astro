@@ -2,7 +2,7 @@
 /** News-Liste (helle Fläche, Einträge mit Bild, Datum, Titel, Anriss). Daten: src/data/news.ts */
 import Photo from './Photo.astro';
 import Copy from './Copy.astro';
-import { news } from '../data/news';
+import { news, newsHref } from '../data/news';
 ---
 
 <section class="news" aria-label="News">
@@ -10,17 +10,18 @@ import { news } from '../data/news';
   <ul class="news__list">
     {
       news.map((n) => {
-        const Tag = n.href ? 'a' : 'div';
+        const href = newsHref(n);
+        const Tag = href ? 'a' : 'div';
         return (
           <li>
-            <Tag class="news__item" href={n.href}>
+            <Tag class="news__item" href={href}>
               <div class="news__img">
                 <Photo image={n.image} alt={n.imageAlt} sizes="(min-width: 900px) 260px, 96px" widths={[200, 400, 600]} />
               </div>
               <div class="news__text">
-                <span class="news__date">
+                <time class="news__date" datetime={n.isoDate}>
                   <Copy text={n.date} />
-                </span>
+                </time>
                 <h2 class="news__title">
                   <Copy text={n.title} />
                 </h2>

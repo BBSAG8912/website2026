@@ -1,0 +1,139 @@
+---
+/** Beitragsseite: Pfad, Datum, Titel · Foto · Text · zurück zu allen News. */
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Button from '../../components/Button.astro';
+import { news, newsHref, type NewsItem } from '../../data/news';
+import { routes } from '../../data/site';
+
+export function getStaticPaths() {
+  return news.filter((n) => newsHref(n)).map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+
+const { item } = Astro.props as { item: NewsItem };
+---
+
+<BaseLayout title={item.title} description={item.teaser}>
+  <article class="post">
+    <header class="post__head">
+      <Breadcrumb items={[{ label: 'Startseite', href: routes.home }, { label: 'News', href: routes.news }, { label: item.title }]} />
+      <time class="post__date" datetime={item.isoDate}>{item.date}</time>
+      <h1 class="post__title">{item.title}</h1>
+    </header>
+
+    {
+      item.image && (
+        <figure class="post__photo">
+          <Image
+            src={item.image}
+            alt={item.imageAlt ?? ''}
+            widths={[640, 960, 1280, 1600, 2400]}
+            sizes="(min-width: 1600px) 1568px, calc(100vw - 32px)"
+            loading="eager"
+          />
+        </figure>
+      )
+    }
+
+    <div class="post__body">
+      {item.body?.map((p) => <p set:html={p} />)}
+    </div>
+
+    <footer class="post__foot">
+      <Button href={routes.news} variant="outline" size="lg">← Alle News</Button>
+    </footer>
+  </article>
+</BaseLayout>
+
+<style>
+  .post__head {
+    padding: 40px var(--gutter-text) 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 1100px;
+  }
+
+  .post__date {
+    margin-top: 8px;
+    font: 500 14px var(--font-mono);
+    color: #6b6478;
+  }
+
+  .post__title {
+    font-size: clamp(44px, 5.6vw, 72px);
+    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .post__photo {
+    margin: 0 var(--gutter-tiles);
+    border-radius: var(--r-tile);
+    overflow: hidden;
+    background: var(--c-surface-tint);
+  }
+
+  .post__photo :global(img) {
+    width: 100%;
+    max-height: 720px;
+    object-fit: cover;
+  }
+
+  .post__body {
+    max-width: 760px;
+    padding: 56px var(--gutter-text) 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-size: 19px;
+    line-height: 1.6;
+  }
+
+  .post__body :global(a) {
+    color: var(--c-primary);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    font-weight: 600;
+  }
+
+  .post__foot {
+    padding: 48px var(--gutter-text) 0;
+  }
+
+  @media (max-width: 899.98px) {
+    .post__head {
+      padding: 20px 20px 24px;
+      gap: 12px;
+    }
+
+    .post__date {
+      margin-top: 4px;
+      font-size: 13px;
+    }
+
+    .post__title {
+      font-size: 34px;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+    }
+
+    .post__photo :global(img) {
+      max-height: none;
+      aspect-ratio: 4 / 3;
+    }
+
+    .post__body {
+      padding: 28px 20px 0;
+      gap: 16px;
+      font-size: 17px;
+      line-height: 1.55;
+    }
+
+    .post__foot {
+      padding: 32px 20px 0;
+    }
+  }
+</style>

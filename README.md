@@ -53,6 +53,12 @@ Voraussetzung: Node.js ≥ 22.
 - Versand: `POST multipart/form-data` an `PUBLIC_FORM_ENDPOINT` (siehe `.env.example`). Mitgesendet wird `formular` (Name des Formulars). Erwartet HTTP 2xx → Erfolgsmeldung.
 - **Der Endpoint muss serverseitig erneut validieren**, das reCAPTCHA-Token (`g-recaptcha-response`) prüfen, den Honeypot verwerfen und die Mail an berger@boiler-service.ch senden. Ohne Endpoint zeigt das Formular einen Hinweis mit Telefon und E-Mail.
 
+## News pflegen
+
+- Beiträge in `src/data/news.ts` (`news`). Ein Eintrag mit `slug` und `body` erhält automatisch eine eigene Seite unter `/news/<slug>/` und wird in der Liste verlinkt.
+- Fotos unter `src/assets/news/` ablegen und oben in `news.ts` importieren (Astro erzeugt optimierte Grössen). Handy-Fotos vorher als normales JPEG speichern; das Umwandeln entfernt auch GPS-Daten.
+- `oldPath`: alte WordPress-Adresse des Beitrags → wird automatisch auf die neue Seite weitergeleitet.
+
 ## Offene Stellen pflegen
 
 - Neue Stelle: PDF in `public/stellen/` ablegen, Eintrag in `src/data/news.ts` (`jobs`) kopieren und anpassen. Liste und Zähler im Footer passen sich automatisch an.
