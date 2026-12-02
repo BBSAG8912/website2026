@@ -366,6 +366,17 @@ const cols = items.map((it, i) => ({
     visibility: hidden;
   }
 
+  /* Text und Links erst einblenden, wenn die Spalte schon breiter wird – kein Springen */
+  :global(html.js) .cols[data-cols] .col__panel-inner {
+    transition: opacity 0.45s ease 0.2s;
+  }
+
+  :global(html.js) .cols[data-cols] .col:not(.is-open) .col__panel-inner {
+    opacity: 0;
+    transition-delay: 0s;
+    transition-duration: 0.2s;
+  }
+
   /* ---------- Desktop ---------- */
   @media (min-width: 900px) {
     .cols--no-icon .col__icon {
@@ -511,10 +522,15 @@ const cols = items.map((it, i) => ({
 
 <script>
   /*
-   * Desktop mit Maus: aktiv = Spalte unter der Maus bzw. mit Fokus; Verlassen → alle gleich.
-   * Touch / mobil: Antippen schaltet um (Akkordeon, eine Karte offen).
+   * Desktop mit Maus: Spalte öffnet erst, wenn die Maus kurz darauf verweilt (Hover-Absicht),
+   * damit beim blossen Überfahren nichts aufspringt. Beim Wechsel zwischen Spalten etwas schneller.
+   * Verlassen → nach kurzer Wartezeit wieder alle gleich (verzeiht kurzes Danebenfahren).
+   * Tastatur: sofort. Touch / mobil: Antippen schaltet um (Akkordeon, eine Karte offen).
    */
   const hoverMq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
+  const OPEN_DELAY = 220; // ms, erste Spalte
+  const SWITCH_DELAY = 160; // ms, Wechsel zu einer anderen Spalte
+  const CLOSE_DELAY = 300; // ms, nach Verlassen des Bereichs
 
   function setOpen(col: HTMLElement, open: boolean) {
     col.classList.toggle('is-open', open);
@@ -527,13 +543,25 @@ const cols = items.map((it, i) => ({
 
   document.querySelectorAll<HTMLElement>('[data-cols]').forEach((container) => {
     const cols = container.querySelectorAll<HTMLElement>(':scope > [data-col]');
+    let openTimer: number | undefined;
+    let closeTimer: number | undefined;
+    const clearTimers = () => {
+      window.clearTimeout(openTimer);
+      window.clearTimeout(closeTimer);
+    };
 
     cols.forEach((col) => {
       col.addEventListener('mouseenter', () => {
-        if (hoverMq.matches) activate(container, col);
+        if (!hoverMq.matches) return;
+        clearTimers();
+        if (col.classList.contains('is-open')) return;
+        const anyOpen = container.querySelector(':scope > [data-col].is-open');
+        openTimer = window.setTimeout(() => activate(container, col), anyOpen ? SWITCH_DELAY : OPEN_DELAY);
       });
       col.addEventListener('focusin', () => {
-        if (hoverMq.matches) activate(container, col);
+        if (!hoverMq.matches) return;
+        clearTimers();
+        activate(container, col);
       });
 
       col.querySelector('[data-col-toggle]')?.addEventListener('click', () => {
@@ -543,7 +571,10 @@ const cols = items.map((it, i) => ({
     });
 
     container.addEventListener('mouseleave', () => {
-      if (hoverMq.matches) activate(container, null);
+      if (!hoverMq.matches) return;
+      clearTimers();
+      if (container.querySelector(':focus-visible')) return; // Tastatur-Fokus bleibt offen
+      closeTimer = window.setTimeout(() => activate(container, null), CLOSE_DELAY);
     });
     container.addEventListener('focusout', (e) => {
       if (!hoverMq.matches) return;

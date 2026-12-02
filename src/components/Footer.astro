@@ -153,8 +153,8 @@ const tiles = [
     border-radius: var(--r-tile);
     background: var(--c-surface-tint);
     transition:
-      flex-grow var(--dur-expand) var(--ease-expand),
-      background-color 0.3s;
+      flex-grow var(--dur-expand) var(--ease-expand) var(--hover-close-delay),
+      background-color 0.4s ease var(--hover-close-delay);
   }
 
   @media (min-width: 900px) and (hover: hover) {
@@ -162,6 +162,16 @@ const tiles = [
     .ftile:focus-within {
       flex-grow: 1.8;
       background: var(--c-surface-tint-hover);
+    }
+
+    /* Maus: erst nach kurzem Verweilen öffnen */
+    .ftile:hover {
+      transition-delay: var(--hover-open-delay);
+    }
+
+    /* Tastatur: sofort */
+    .ftile:focus-within {
+      transition-delay: 0s;
     }
   }
 

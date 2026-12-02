@@ -55,8 +55,12 @@
   --section-space: 80px;
 
   /* Bewegung */
-  --ease-expand: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --dur-expand: 0.45s;
+  /* Kacheln: ruhig und weich statt schnell und nervös */
+  --ease-expand: cubic-bezier(0.33, 1, 0.68, 1);
+  --dur-expand: 0.7s;
+  /* Hover-Absicht: erst öffnen, wenn die Maus kurz verweilt; beim Verlassen kurz warten */
+  --hover-open-delay: 200ms;
+  --hover-close-delay: 150ms;
 
   /* Schatten */
   --shadow-cta-bar: 0 10px 28px rgba(30, 26, 38, 0.3);

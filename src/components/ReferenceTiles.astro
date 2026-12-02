@@ -75,14 +75,24 @@ const { items, label = 'Projekte und Referenzen' } = Astro.props;
     display: flex;
     flex-direction: column;
     transition:
-      flex-grow var(--dur-expand) var(--ease-expand),
-      box-shadow 0.3s;
+      flex-grow var(--dur-expand) var(--ease-expand) var(--hover-close-delay),
+      box-shadow 0.4s ease var(--hover-close-delay);
   }
 
   .ref:hover,
   .ref:focus-within {
     flex-grow: 1.8;
     box-shadow: 0 10px 28px rgba(30, 26, 38, 0.14);
+  }
+
+  /* Maus: erst nach kurzem Verweilen öffnen (kein Aufspringen beim Überfahren) */
+  .ref:hover {
+    transition-delay: var(--hover-open-delay);
+  }
+
+  /* Tastatur: sofort */
+  .ref:focus-within {
+    transition-delay: 0s;
   }
 
   .ref__img {
