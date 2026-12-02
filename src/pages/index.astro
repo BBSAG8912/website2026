@@ -53,7 +53,7 @@ const worlds: ColumnItem[] = [
 
   <div class="home-worlds">
     <PhotoColumns
-      items={worlds}
+      items={worlds.map((w) => ({ ...w, n: '' }))}
       variant="home"
       showIcon={false}
       height={640}
