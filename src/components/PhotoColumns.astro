@@ -39,6 +39,8 @@ interface Props {
   mobileHeight?: number;
   titleSize?: number;
   mobileTitleSize?: number;
+  /** Runden Pfeil-Button anzeigen (Desktop). Mobil bleibt das «+» als Aufklapp-Hinweis. */
+  showIcon?: boolean;
   /** «home»: Nummer + Pfeil oben, Titel darunter (Startseite). «default»: Titel + Pfeil unten (Unterseiten). */
   variant?: 'home' | 'default';
   showNumberMobile?: boolean;
@@ -56,6 +58,7 @@ const {
   titleSize = 44,
   mobileTitleSize = 28,
   variant = 'default',
+  showIcon = true,
   showNumberMobile = true,
   fixed = false,
   headingLevel = 'h3',
@@ -75,7 +78,7 @@ const cols = items.map((it, i) => ({
 ---
 
 <ul
-  class:list={['cols', `cols--${variant}`, { 'cols--fixed': fixed, 'cols--no-num-m': !showNumberMobile }]}
+  class:list={['cols', `cols--${variant}`, { 'cols--fixed': fixed, 'cols--no-num-m': !showNumberMobile, 'cols--no-icon': !showIcon }]}
   style={`--h:${height}px;--h-m:${mobileHeight}px;--title:${titleSize}px;--title-m:${mobileTitleSize}px;--n:${items.length}`}
   data-cols={fixed ? undefined : ''}
   aria-label={label}
@@ -161,15 +164,16 @@ const cols = items.map((it, i) => ({
   .col__body {
     position: absolute;
     inset: auto 0 0 0;
-    padding: 28px;
+    padding: 120px 28px 28px;
     display: flex;
     flex-direction: column;
     background: var(--photo-gradient);
     color: #fff;
+    text-shadow: var(--photo-text-shadow);
   }
 
   .cols--home .col__body {
-    padding: 24px;
+    padding: 120px 24px 24px;
   }
 
   .col__heading {
@@ -326,6 +330,11 @@ const cols = items.map((it, i) => ({
     color: var(--c-on-dark-link-hover);
   }
 
+  .col__cta,
+  .col__icon {
+    text-shadow: none;
+  }
+
   .col__cta {
     align-self: flex-start;
     background: #fff;
@@ -359,6 +368,10 @@ const cols = items.map((it, i) => ({
 
   /* ---------- Desktop ---------- */
   @media (min-width: 900px) {
+    .cols--no-icon .col__icon {
+      display: none;
+    }
+
     .cols[data-cols] .col.is-open {
       flex-grow: 1.9;
     }
@@ -399,7 +412,8 @@ const cols = items.map((it, i) => ({
       align-items: end;
       row-gap: 6px;
       column-gap: 12px;
-      background: linear-gradient(to top, rgba(24, 19, 34, 0.88), rgba(24, 19, 34, 0) 85%);
+      background: var(--photo-gradient);
+      text-shadow: var(--photo-text-shadow);
       transition: min-height 0.35s ease;
     }
 

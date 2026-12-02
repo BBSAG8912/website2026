@@ -63,7 +63,9 @@ const { items, label = 'Projekte' } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 4px;
-    background: linear-gradient(to top, rgba(24, 19, 34, 0.85), rgba(24, 19, 34, 0));
+    padding-top: 64px;
+    background: var(--photo-gradient);
+    text-shadow: var(--photo-text-shadow);
   }
 
   .project__title {
