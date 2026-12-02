@@ -80,7 +80,7 @@ export const news: NewsItem[] = [
       '<h2>Berger Boiler SWS 3 – der wohl sicherste Energiespeicher!</h2>',
       'Das sind die vielen Vorteile unseres Produktes:',
       `<ul>
-        <li>12 Jahre Garantie</li>
+        <li>12 Jahre Garantie (bei Servicearbeiten durch Berger Boiler-Service gemäss unseren Empfehlungen)</li>
         <li>SVGW-Zertifizierung</li>
         <li>Solarstromnutzung möglich</li>
         <li>alle Anschlüsse frontseitig</li>
