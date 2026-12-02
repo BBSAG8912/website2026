@@ -16,6 +16,8 @@ interface Props {
   widths?: number[];
   sizes?: string;
   loading?: 'eager' | 'lazy';
+  /** «contain»: ganzes Bild auf Weiss zeigen (Produktfotos) statt zuschneiden */
+  fit?: 'cover' | 'contain';
 }
 
 const {
@@ -25,10 +27,11 @@ const {
   widths = [480, 800, 1200, 1600],
   sizes = '(min-width: 900px) 50vw, 100vw',
   loading = 'lazy',
+  fit = 'cover',
 } = Astro.props;
 ---
 
-<div class="photo" aria-hidden={image ? undefined : 'true'}>
+<div class:list={['photo', { 'photo--contain': fit === 'contain' && image }]} aria-hidden={image ? undefined : 'true'}>
   {
     image ? (
       <Image src={image} alt={alt} widths={widths} sizes={sizes} loading={loading} class="photo__img" />
@@ -50,6 +53,15 @@ const {
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .photo--contain {
+    background: #fff;
+  }
+
+  .photo--contain .photo__img {
+    object-fit: contain;
+    padding: 8px;
   }
 
   .photo__tag {

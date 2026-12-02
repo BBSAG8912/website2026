@@ -5,6 +5,8 @@
  */
 import type { ImageMetadata } from 'astro';
 import schwingfestAufbau from '../assets/news/schwingfest-aufbau.jpg';
+import solarWp600 from '../assets/news/solar-wp-600-sws-3.jpg';
+import solarWp600Inserat from '../assets/news/solar-wp-600-sws-3-inserat.jpg';
 
 export interface NewsItem {
   /** Anzeige, z. B. «8. Mai 2026» */
@@ -15,10 +17,20 @@ export interface NewsItem {
   teaser: string;
   /** Adresse der Beitragsseite: /news/<slug>/ */
   slug?: string;
-  /** Absätze des Beitrags (einfaches HTML erlaubt, z. B. Links) */
+  /** Absätze des Beitrags. Text wird zum Absatz; HTML-Blöcke (<h2>, <ul> …) bleiben, wie sie sind. */
   body?: string[];
+  /** Grosses Bild oben auf der Beitragsseite (und Vorschaubild, falls kein `thumb`) */
   image?: ImageMetadata;
   imageAlt?: string;
+  /** Eigenes Vorschaubild für die Liste, z. B. Produktfoto */
+  thumb?: ImageMetadata;
+  thumbAlt?: string;
+  /** «contain»: Vorschaubild ganz zeigen (Produktfotos) */
+  thumbFit?: 'cover' | 'contain';
+  /** Bild neben dem Text (z. B. Produktfoto) */
+  aside?: { image: ImageMetadata; alt: string };
+  /** Downloads unter dem Text */
+  downloads?: { label: string; href: string; meta?: string }[];
   /** Alte Adresse auf der WordPress-Seite (für Weiterleitung) */
   oldPath?: string;
 }
@@ -51,9 +63,47 @@ export const news: NewsItem[] = [
     ],
   },
   {
-    date: 'Juni 2025',
+    date: '1. Juni 2025',
+    isoDate: '2025-06-01',
     title: 'Prospekt Berger Solar-WP Boiler 600 SWS 3',
     teaser: 'Neu gibt es einen Prospekt zum Berger Solar-WP Boiler 600 SWS 3.',
+    slug: 'prospekt-berger-solar-wp-boiler-600-sws-3',
+    image: solarWp600Inserat,
+    imageAlt: 'Inserat «Berger Boiler SWS 3 – Der wohl sicherste Energiespeicher!» mit den Vorteilen des Produkts (Inhalt im Text unten)',
+    thumb: solarWp600,
+    thumbAlt: 'Berger Boiler Solar-WP 600 SWS 3',
+    thumbFit: 'contain',
+    aside: { image: solarWp600, alt: 'Berger Boiler Solar-WP 600 SWS 3 mit Solarstation und Regler' },
+    oldPath: '/2025/06/01/prospekt-berger-solar-wp-boiler-600-sws-3',
+    // Text = Inhalt des Inserats (für Handy, Screenreader und Google lesbar)
+    body: [
+      '<h2>Berger Boiler SWS 3 – der wohl sicherste Energiespeicher!</h2>',
+      'Das sind die vielen Vorteile unseres Produktes:',
+      `<ul>
+        <li>12 Jahre Garantie</li>
+        <li>SVGW-Zertifizierung</li>
+        <li>Solarstromnutzung möglich</li>
+        <li>alle Anschlüsse frontseitig</li>
+        <li>wärmepumpenkompatibel</li>
+        <li>beste Isolationswerte</li>
+        <li>Heizelement Schweizer-Produkt</li>
+        <li>Solarwärmetauscher oder andere 2. Energiequelle</li>
+        <li>2 grosse Serviceflansche</li>
+        <li>geringes Einbringmass: nur 630 mm</li>
+        <li>Spezial-Magnesiumschutzanode</li>
+        <li>korrosionsbeständigster Boiler auf dem Markt</li>
+        <li>reparierbar (sämtliche Ersatzteile an Lager)</li>
+        <li>30 kWh an zusätzlicher Solarenergie kann gespeichert werden</li>
+      </ul>`,
+      'Erhältlich bei Ihrem Sanitär oder direkt bei uns.',
+    ],
+    downloads: [
+      {
+        label: 'Datenblatt Berger Boiler Solar-WP 600 SWS 3',
+        href: '/downloads/berger-boiler-solar-wp-600-sws-3-datenblatt.pdf',
+        meta: 'PDF, 2,4 MB',
+      },
+    ],
   },
 ];
 

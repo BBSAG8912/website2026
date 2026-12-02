@@ -12,6 +12,8 @@ export function getStaticPaths() {
 }
 
 const { item } = Astro.props as { item: NewsItem };
+/** Reiner Text → Absatz; HTML-Blöcke (<h2>, <ul> …) unverändert */
+const blocks = (item.body ?? []).map((b) => (/^\s*<(h2|h3|ul|ol|p|div|figure)\b/.test(b) ? b : `<p>${b}</p>`));
 ---
 
 <BaseLayout title={item.title} description={item.teaser}>
@@ -36,8 +38,41 @@ const { item } = Astro.props as { item: NewsItem };
       )
     }
 
-    <div class="post__body">
-      {item.body?.map((p) => <p set:html={p} />)}
+    <div class:list={['post__content', { 'post__content--aside': item.aside }]}>
+      <div class="post__body">
+        {blocks.map((b) => <Fragment set:html={b} />)}
+
+        {
+          item.downloads && item.downloads.length > 0 && (
+            <div class="post__downloads">
+              <h2 class="post__dl-title">Download</h2>
+              <ul>
+                {item.downloads.map((d) => (
+                  <li>
+                    <a class="dl" href={d.href} target="_blank" rel="noopener">
+                      <span class="dl__icon" aria-hidden="true">PDF</span>
+                      <span class="dl__text">
+                        <span class="dl__label">{d.label}</span>
+                        {d.meta && <span class="dl__meta">{d.meta}</span>}
+                      </span>
+                      <span class="dl__arrow" aria-hidden="true">↓</span>
+                      <span class="visually-hidden"> (öffnet in neuem Fenster)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        }
+      </div>
+
+      {
+        item.aside && (
+          <figure class="post__aside">
+            <Image src={item.aside.image} alt={item.aside.alt} widths={[300, 450, 600, 812]} sizes="(min-width: 900px) 300px, 60vw" />
+          </figure>
+        )
+      }
     </div>
 
     <footer class="post__foot">
@@ -74,6 +109,17 @@ const { item } = Astro.props as { item: NewsItem };
     border-radius: var(--r-tile);
     overflow: hidden;
     background: var(--c-surface-tint);
+    position: relative;
+  }
+
+  /* feine Kante über dem Bild, damit Bilder mit weissem Grund (Inserate) nicht im Hintergrund verschwinden */
+  .post__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid var(--c-border);
+    border-radius: inherit;
+    pointer-events: none;
   }
 
   .post__photo :global(img) {
@@ -82,14 +128,168 @@ const { item } = Astro.props as { item: NewsItem };
     object-fit: cover;
   }
 
+  .post__content {
+    padding: 56px var(--gutter-text) 0;
+  }
+
+  .post__content--aside {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) minmax(200px, 300px);
+    justify-content: space-between;
+    gap: 64px;
+    max-width: 1200px;
+  }
+
   .post__body {
     max-width: 760px;
-    padding: 56px var(--gutter-text) 0;
     display: flex;
     flex-direction: column;
     gap: 20px;
     font-size: 19px;
     line-height: 1.6;
+  }
+
+  .post__body :global(h2) {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--c-primary);
+  }
+
+  .post__body :global(ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 8px;
+  }
+
+  .post__body :global(li) {
+    position: relative;
+    padding-left: 26px;
+  }
+
+  .post__body :global(li)::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 9px;
+    height: 9px;
+    background: var(--c-primary);
+  }
+
+  .post__aside {
+    margin: 0;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
+
+  .post__aside :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .post__downloads {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .post__downloads .post__dl-title {
+    font-size: 22px;
+    color: var(--c-ink);
+    letter-spacing: 0;
+  }
+
+  .post__downloads ul {
+    gap: 8px;
+  }
+
+  .post__downloads li {
+    padding-left: 0;
+  }
+
+  .post__downloads li::before {
+    display: none;
+  }
+
+  .dl {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border-radius: var(--r-item);
+    background: var(--c-surface-tint);
+    color: var(--c-ink);
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .post__body .dl {
+    text-decoration: none;
+    font-weight: 400;
+    color: var(--c-ink);
+  }
+
+  .dl:hover {
+    background: var(--c-surface-tint-hover);
+    color: var(--c-ink);
+  }
+
+  .dl__icon {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--c-primary);
+    font: 500 12px var(--font-mono);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .dl__text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    line-height: 1.3;
+  }
+
+  .dl__label {
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .dl__meta {
+    font-size: 14px;
+    color: var(--c-text-muted);
+  }
+
+  .dl__arrow {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--c-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  .dl:hover .dl__arrow {
+    background: var(--c-primary);
+    color: #fff;
   }
 
   .post__body :global(a) {
@@ -122,14 +322,55 @@ const { item } = Astro.props as { item: NewsItem };
 
     .post__photo :global(img) {
       max-height: none;
-      aspect-ratio: 4 / 3;
+    }
+
+    .post__content {
+      padding: 28px 20px 0;
+    }
+
+    .post__content--aside {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
     }
 
     .post__body {
-      padding: 28px 20px 0;
       gap: 16px;
       font-size: 17px;
       line-height: 1.55;
+    }
+
+    .post__body :global(h2) {
+      font-size: 24px;
+    }
+
+    .post__aside {
+      position: static;
+      width: min(240px, 60%);
+      align-self: center;
+    }
+
+    .dl {
+      gap: 12px;
+      padding: 12px;
+    }
+
+    .dl__icon {
+      width: 40px;
+      height: 40px;
+    }
+
+    .dl__label {
+      font-size: 15px;
+    }
+
+    .dl__meta {
+      font-size: 13px;
+    }
+
+    .dl__arrow {
+      width: 36px;
+      height: 36px;
     }
 
     .post__foot {

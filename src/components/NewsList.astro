@@ -16,7 +16,7 @@ import { news, newsHref } from '../data/news';
           <li>
             <Tag class="news__item" href={href}>
               <div class="news__img">
-                <Photo image={n.image} alt={n.imageAlt} sizes="(min-width: 900px) 260px, 96px" widths={[200, 400, 600]} />
+                 <Photo image={n.thumb ?? n.image} alt={n.thumb ? n.thumbAlt : n.imageAlt} fit={n.thumbFit} sizes="(min-width: 900px) 260px, 96px" widths={[200, 400, 600]} />
               </div>
               <div class="news__text">
                 <time class="news__date" datetime={n.isoDate}>
