@@ -8,6 +8,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoColumns, { type ColumnItem } from '../components/PhotoColumns.astro';
 import { company, routes } from '../data/site';
+import { foto } from '../data/fotos';
 
 const worlds: ColumnItem[] = [
   {
@@ -29,6 +30,8 @@ const worlds: ColumnItem[] = [
     title: 'Korrosions- und Kalkschutz',
     text: 'Schutz für Boiler und Leitungen vor Kalk und Korrosion – als Elysator Servicestelle.',
     imageHint: 'Schutzanlage an einer Wasserleitung',
+    image: foto('korrosion-kalkschutz'),
+    imageAlt: 'Nahaufnahme gestapelter Metallstäbe mit Bohrung',
     cta: { label: 'Mehr erfahren', href: routes.corrosion },
   },
   {
