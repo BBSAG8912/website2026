@@ -153,25 +153,54 @@ const tiles = [
     border-radius: var(--r-tile);
     background: var(--c-surface-tint);
     transition:
-      flex-grow var(--dur-expand) var(--ease-expand) var(--hover-close-delay),
-      background-color 0.4s ease var(--hover-close-delay);
+      background-color 0.3s ease,
+      color 0.3s ease;
   }
 
-  @media (min-width: 900px) and (hover: hover) {
+  /*
+   * Hover (Desktop): Kachel bleibt gleich gross, nur die Farbe wechselt auf Violett.
+   * So bleiben alle Links und Buttons an ihrem Platz und lassen sich sicher anklicken.
+   */
+  @media (min-width: 900px) {
     .ftile:hover,
     .ftile:focus-within {
-      flex-grow: 1.8;
-      background: var(--c-surface-tint-hover);
+      background: var(--c-primary);
+      color: #fff;
     }
 
-    /* Maus: erst nach kurzem Verweilen öffnen */
-    .ftile:hover {
-      transition-delay: var(--hover-open-delay);
+    .ftile :is(.ftile__text, .ftile__more, .ftile__contact a, .ftile__phone, .ftile__addresses, .ftile__addresses strong) {
+      transition: color 0.3s ease;
     }
 
-    /* Tastatur: sofort */
-    .ftile:focus-within {
-      transition-delay: 0s;
+    .ftile:is(:hover, :focus-within) :is(.ftile__more, .ftile__contact a, .ftile__phone, .ftile__addresses strong) {
+      color: #fff;
+    }
+
+    .ftile:is(:hover, :focus-within) :is(.ftile__text, .ftile__addresses) {
+      color: var(--c-on-dark-soft);
+    }
+
+    .ftile:is(:hover, :focus-within) :is(.ftile__more, .ftile__contact a):hover {
+      color: var(--c-on-dark-link-hover);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Pill-Buttons auf Violett: Hover hell statt violett (sonst unsichtbar) */
+    .ftile:is(:hover, :focus-within) :global(.btn--soft:hover) {
+      background: var(--c-white-hover);
+      color: var(--c-ink);
+    }
+
+    .ftile :global(a:focus-visible) {
+      outline-color: currentColor;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ftile,
+    .ftile * {
+      transition: none;
     }
   }
 
