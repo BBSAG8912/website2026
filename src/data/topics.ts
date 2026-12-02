@@ -153,6 +153,8 @@ export const topics: Topic[] = [
     section: 'installateure',
     title: 'Boiler-Ersatzteile',
     imageHint: 'Ersatzteil-Regal',
+    image: foto('boiler-ersatzteile'),
+    imageAlt: 'Flanschdichtungen mit Prägung «Berger Boiler-Service AG»',
     teaser: 'Ersatzteile für alle Boiler – und Sonderanfertigungen auf Anfrage.',
     intro: 'Wir führen Ersatzteile für alle Boiler und fertigen auf Anfrage auch Sonderanfertigungen. Unser Team berät Sie gerne.',
     steps: [
