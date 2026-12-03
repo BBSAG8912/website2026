@@ -175,6 +175,18 @@ export const topics: Topic[] = [
         q: 'Erstellt ihr Sonderanfertigungen?',
         a: 'Ja. Ist ein Teil nicht ab Lager erhältlich, klären wir eine Sonderanfertigung für Sie ab. Senden Sie uns dazu möglichst genaue Angaben – zum Beispiel Masse sowie Fotos des Teils und des Typenschilds – über das Bestellformular, oder rufen Sie uns an.',
       },
+      {
+        q: 'Wie teuer sind eure Dichtungen und Magnesiumschutzanoden?',
+        a: 'Dichtungen kosten im Schnitt rund CHF 20.00, Magnesiumschutzanoden je nach Ausführung zwischen CHF 20.00 und CHF 95.00. Alle Preise verstehen sich exklusive Versand und 8,1 % Mehrwertsteuer.',
+      },
+      {
+        q: 'Sind eure Ersatzteile Originalteile der Hersteller?',
+        a: 'Nein, wir stellen unsere Ersatzteile selbst her. Sie sehen deshalb nicht immer genau gleich aus wie die Originalteile, passen aber ebenso.',
+      },
+      {
+        q: 'Kann man die Ersatzteile auch abholen?',
+        a: 'Ja. In unserem Ersatzteillager in Obfelden (Räschstrasse 31) können Sie die gewünschten Ersatzteile während unserer Öffnungszeiten auch ohne Voranmeldung abholen.',
+      },
     ],
   },
   {
