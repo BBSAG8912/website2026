@@ -185,7 +185,7 @@ export const topics: Topic[] = [
       },
       {
         q: 'Kann man die Ersatzteile auch abholen?',
-        a: 'Ja. In unserem Ersatzteillager in Obfelden (Räschstrasse 31) können Sie die gewünschten Ersatzteile während unserer Öffnungszeiten auch ohne Voranmeldung abholen.',
+        a: 'Ja. In unserem Ersatzteillager in Obfelden (Räschstrasse 31) können Sie die gewünschten Ersatzteile während unserer Öffnungszeiten auch ohne Voranmeldung abholen: Montag bis Donnerstag 7.30–12.00 und 13.15–17.15 Uhr, Freitag 7.30–12.00 und 13.15–16.00 Uhr.',
       },
     ],
   },

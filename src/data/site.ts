@@ -15,6 +15,11 @@ export const company = {
   /** Bewerbungen (gemäss Stellen-PDFs) */
   hrEmail: 'hr@boiler-service.ch',
   instagram: 'https://www.instagram.com/boiler.service/',
+  /** Öffnungszeiten (Büro und Ersatzteillager) */
+  hours: [
+    { days: 'Montag–Donnerstag', times: '7.30–12.00 und 13.15–17.15 Uhr' },
+    { days: 'Freitag', times: '7.30–12.00 und 13.15–16.00 Uhr' },
+  ],
   locations: [
     { label: 'Hauptsitz', name: 'Obfelden', street: 'Räschstrasse 31', city: '8912 Obfelden' },
     { label: 'Standort', name: 'Bubikon', street: 'Rosswiesstrasse 23', city: '8608 Bubikon' },

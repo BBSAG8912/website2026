@@ -15,8 +15,21 @@ import { company, routes } from '../data/site';
     <div class="reach">
       <a href={company.phone.href} class="reach__phone">{company.phone.display}</a>
       <span class="reach__more">
-        <a href={`mailto:${company.email}`}>{company.email}</a> · <Copy text="[Erreichbarkeit]" />
+        <a href={`mailto:${company.email}`}>{company.email}</a>
       </span>
+      <div class="hours" id="oeffnungszeiten">
+        <h2 class="hours__title">Öffnungszeiten</h2>
+        <dl class="hours__list">
+          {
+            company.hours.map((h) => (
+              <div class="hours__row">
+                <dt>{h.days}</dt>
+                <dd>{h.times}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </PageIntro>
 
@@ -48,6 +61,55 @@ import { company, routes } from '../data/site';
     letter-spacing: -0.02em;
     line-height: 1.1;
     color: var(--c-primary);
+  }
+
+  .hours {
+    margin-top: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .hours__title {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0;
+    color: var(--c-ink);
+  }
+
+  .hours__list {
+    margin: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .hours__row {
+    display: grid;
+    grid-template-columns: 10.5em minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .hours__row dt {
+    font-weight: 600;
+    color: var(--c-ink);
+  }
+
+  .hours__row dd {
+    margin: 0;
+  }
+
+  @media (max-width: 599.98px) {
+    .hours {
+      font-size: 15px;
+    }
+
+    .hours__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      margin-bottom: 6px;
+    }
   }
 
   .reach__more {
