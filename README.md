@@ -17,7 +17,7 @@ Voraussetzung: Node.js ≥ 22.
 
 | Bereich | Status |
 |---|---|
-| Design-Tokens, Schriften (selbst gehostet, kein Google-CDN → datenschutzfreundlich) | ✅ |
+| Design-Tokens, Schrift Atkinson Hyperlegible Next (selbst gehostet, kein Google-CDN → datenschutzfreundlich) | ✅ |
 | Bausteine (Header, Foto-Spalten, Footer, CTA-Leiste, Kacheln, FAQ, Formularfelder …) | ✅ |
 | Startseite (5a) | ✅ |
 | Boiler (6a) + Themenseiten Service und Entkalkung, Reparatur und Ersatz (6b) | ✅ |

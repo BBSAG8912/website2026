@@ -39,8 +39,10 @@
   --photo-overlay: rgba(24, 19, 34, 0.88);
 
   /* Typografie */
-  --font-sans: 'Schibsted Grotesk', Helvetica, Arial, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  /* Atkinson Hyperlegible Next (Braille Institute, SIL Open Font License) – auf Lesbarkeit ausgelegt.
+     Keine zweite Schrift mehr: Kleinigkeiten (Datum, Platzhalter) in derselben Schrift. */
+  --font-sans: 'Atkinson Hyperlegible Next', Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-sans);
 
   /* Radien */
   --r-tile: 20px;
