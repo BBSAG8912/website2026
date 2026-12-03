@@ -621,8 +621,8 @@ const cols = items.map((it, i) => ({
    * Tastatur: sofort. Touch / mobil: Antippen schaltet um (Akkordeon, eine Karte offen).
    */
   const hoverMq = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
-  const OPEN_DELAY = 220; // ms, erste Spalte
-  const SWITCH_DELAY = 160; // ms, Wechsel zu einer anderen Spalte
+  const OPEN_DELAY = 100; // ms, erste Spalte
+  const SWITCH_DELAY = 60; // ms, Wechsel zu einer anderen Spalte
   const CLOSE_DELAY = 300; // ms, nach Verlassen des Bereichs
 
   function setOpen(col: HTMLElement, open: boolean) {

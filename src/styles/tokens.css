@@ -61,7 +61,7 @@
   --ease-expand: cubic-bezier(0.33, 1, 0.68, 1);
   --dur-expand: 0.7s;
   /* Hover-Absicht: erst öffnen, wenn die Maus kurz verweilt; beim Verlassen kurz warten */
-  --hover-open-delay: 200ms;
+  --hover-open-delay: 100ms;
   --hover-close-delay: 150ms;
 
   /* Schatten */
