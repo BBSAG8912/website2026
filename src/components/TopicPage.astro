@@ -81,6 +81,7 @@ const siblings = topicsOf(topic.section).filter((t) => t.slug !== topic.slug);
       height={380}
       titleSize={36}
       mobileHeight={130}
+      showIcon={false}
       items={siblings.map((s) => ({
         n: '',
         title: s.title,
