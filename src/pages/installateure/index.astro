@@ -1,5 +1,5 @@
 ---
-/** 6d Für Installateure: Titel · 4 Foto-Spalten · Ersatzteil anfragen · Login für Partner (folgt). */
+/** 6d Für Installateure: Titel · 4 Foto-Spalten · Ersatzteile bestellen · Login für Partner (folgt). */
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageIntro from '../../components/PageIntro.astro';
 import PhotoColumns from '../../components/PhotoColumns.astro';
@@ -29,9 +29,9 @@ const items = topicsOf('installateure').map((t) => ({
 
   <div class="actions">
     <ActionTile
-      title="Ersatzteil anfragen"
+      title="Ersatzteile bestellen"
       text="Senden Sie uns die Angaben zu Boiler und Artikel – wir melden uns bei Ihnen."
-      ctaLabel="Zum Ersatzteil-Formular"
+      ctaLabel="Zum Bestellformular"
       ctaHref={routes.formParts}
     />
     <ActionTile tone="dashed" title="Login für Partner" text="[später: Shop / Bestellungen]" disabledLabel="Anmelden – folgt" />

@@ -25,7 +25,8 @@ const { title, description, crumbs, form } = Astro.props;
   </PageIntro>
 
   <FormShell id={`form-${form.id}`} formName={form.formName}>
-    <ChoiceTiles choice={form.choice} idPrefix={form.id} />
+    {form.choice && <ChoiceTiles choice={form.choice} idPrefix={form.id} />}
+    {Object.entries(form.fixed ?? {}).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
     {form.sections.map((s) => <FormSection section={s} idPrefix={form.id} />)}
   </FormShell>
 </BaseLayout>

@@ -220,7 +220,7 @@ export const sections = {
     title: 'Für Installateure',
     href: routes.installers,
     siblingsTitle: 'Weitere Themen für Installateure',
-    ctaLabel: 'Ersatzteil anfragen',
+    ctaLabel: 'Ersatzteile bestellen',
     ctaHref: routes.formParts,
   },
 } as const;

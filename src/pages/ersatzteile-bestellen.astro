@@ -1,0 +1,13 @@
+---
+/** 6j Ersatzteile bestellen (Installateure) – ohne Auswahl Offerte/Bestellung */
+import FormPage from '../components/form/FormPage.astro';
+import { partsForm } from '../data/forms';
+import { routes } from '../data/site';
+---
+
+<FormPage
+  title="Ersatzteile bestellen"
+  description="Boiler-Ersatzteile bestellen – für Installateure. Berger Boiler-Service AG."
+  crumbs={[{ label: 'Startseite', href: routes.home }, { label: 'Für Installateure', href: routes.installers }, { label: 'Bestellung' }]}
+  form={partsForm}
+/>

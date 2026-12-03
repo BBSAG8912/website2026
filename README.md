@@ -41,7 +41,7 @@ Voraussetzung: Node.js ≥ 22.
 | `/installateure/<thema>/` | 6b | `src/pages/installateure/[topic].astro` |
 | `/ueber-uns/`, `/kontakt/` | 6e / 6g | `src/pages/…` |
 | `/news/`, `/offene-stellen/` | 6f (aufgeteilt) | `src/pages/news.astro`, `src/pages/offene-stellen.astro`; Daten in `src/data/news.ts`, Stellen-PDFs in `public/stellen/` |
-| `/service-anfragen/`, `/solar-anfragen/`, `/ersatzteil-anfragen/` | 6h / 6i / 6j | → `form/FormPage.astro`, Felder in `src/data/forms.ts` |
+| `/service-anfragen/`, `/solar-anfragen/`, `/ersatzteile-bestellen/` | 6h / 6i / 6j | → `form/FormPage.astro`, Felder in `src/data/forms.ts` |
 | `/impressum/`, `/datenschutz/` | – | `src/pages/…` |
 
 ## Formulare

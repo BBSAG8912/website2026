@@ -1,5 +1,5 @@
 /**
- * Formular-Definitionen (6h Service anfragen, 6i Solar anfragen, 6j Ersatzteil anfragen, Kontakt).
+ * Formular-Definitionen (6h Service anfragen, 6i Solar anfragen, 6j Ersatzteile bestellen, Kontakt).
  *
  * Auswahllisten mit leeren `options` sind beim Kunden noch offen (Boiler-Marken, Bauarten,
  * Lieferoptionen …). Solange die Liste leer ist, wird ein freies Textfeld angezeigt.
@@ -41,7 +41,10 @@ export interface FormDef {
   id: string;
   /** Wird als verstecktes Feld «formular» mitgesendet */
   formName: string;
-  choice: ChoiceDef;
+  /** Auswahl-Kacheln oben (z. B. Offerte | Auftrag) – optional */
+  choice?: ChoiceDef;
+  /** Feste Werte, die versteckt mitgesendet werden (statt Auswahl) */
+  fixed?: Record<string, string>;
   sections: SectionDef[];
 }
 
@@ -135,15 +138,8 @@ export const solarForm: FormDef = {
 
 export const partsForm: FormDef = {
   id: 'ersatzteil',
-  formName: 'Ersatzteil anfragen (Installateure)',
-  choice: {
-    name: 'anfrageart',
-    legend: 'Art der Anfrage',
-    options: [
-      { value: 'Offerte', label: 'Offerte' },
-      { value: 'Bestellung', label: 'Bestellung' },
-    ],
-  },
+  formName: 'Ersatzteile bestellen (Installateure)',
+  fixed: { anfrageart: 'Bestellung' },
   sections: [
     {
       key: 'angaben',

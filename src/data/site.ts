@@ -41,7 +41,7 @@ export const routes = {
   contactForm: '/kontakt/#kontaktformular',
   formService: '/service-anfragen/',
   formSolar: '/solar-anfragen/',
-  formParts: '/ersatzteil-anfragen/',
+  formParts: '/ersatzteile-bestellen/',
   imprint: '/impressum/',
   privacy: '/datenschutz/',
 } as const;

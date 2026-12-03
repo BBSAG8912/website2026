@@ -19,6 +19,7 @@ export default defineConfig({
     '/aktuelles': '/news/',
     '/ueber-berger-boiler-service/offene-stellen': '/offene-stellen/',
     '/ueber-berger-boiler-service/news': '/news/',
+    '/ersatzteil-anfragen': '/ersatzteile-bestellen/',
     ...newsRedirects,
   },
 });
