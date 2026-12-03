@@ -25,10 +25,15 @@ const {
   newsText = jobsSummary() || news[0]?.title || '',
 } = Astro.props;
 
+/** Ganze Kachel klickbar (Desktop). «Aktuelles» führt dorthin, wovon der Kurztext spricht. */
+const newsTarget = jobsSummary()
+  ? { href: routes.jobs, label: 'Zu den offenen Stellen' }
+  : { href: routes.news, label: 'Zu den News' };
+
 const tiles = [
-  { id: 'ft-about', title: 'Über uns' },
-  { id: 'ft-news', title: 'Aktuelles' },
-  { id: 'ft-contact', title: 'Kontakt' },
+  { id: 'ft-about', title: 'Über uns', cover: { href: routes.about, label: 'Zur Seite Über uns' } },
+  { id: 'ft-news', title: 'Aktuelles', cover: newsTarget },
+  { id: 'ft-contact', title: 'Kontakt', cover: { href: routes.contact, label: 'Zur Kontaktseite' } },
 ] as const;
 ---
 
@@ -49,6 +54,8 @@ const tiles = [
               </button>
             </h2>
 
+            {/* Klickfläche für die Maus; Tastatur und Screenreader nutzen die Links in der Kachel */}
+            <a class="ftile__cover" href={t.cover.href} aria-label={t.cover.label} tabindex="-1" aria-hidden="true" />
             <div class="ftile__panel" id={t.id}>
               <div class="ftile__clip">
                 <div class="ftile__inner">
@@ -89,7 +96,6 @@ const tiles = [
                           Kontaktformular <span aria-hidden="true">→</span>
                         </a>
                       </div>
-                      <a class="ftile__cover" href={routes.contact} aria-label="Zur Kontaktseite" />
                       <div class="ftile__addresses">
                         {company.locations.map((l) => (
                           <address>
@@ -260,7 +266,7 @@ const tiles = [
     flex-wrap: wrap;
   }
 
-  /* Ganze Kontakt-Kachel führt zur Kontaktseite; Telefon und Formular-Link liegen darüber */
+  /* Ganze Kachel ist klickbar; Links und Buttons in der Kachel liegen darüber */
   .ftile__cover {
     position: absolute;
     inset: 0;
@@ -268,12 +274,7 @@ const tiles = [
     border-radius: inherit;
   }
 
-  .ftile__cover:focus-visible {
-    outline: 2px solid var(--c-primary);
-    outline-offset: 3px;
-  }
-
-  .ftile__contact a {
+  .ftile__inner a {
     position: relative;
     z-index: 2;
   }
