@@ -8,6 +8,7 @@ import Photo from './Photo.astro';
 import { company } from '../data/site';
 
 interface Props {
+  imageFit?: 'cover' | 'contain';
   crumbs: Crumb[];
   /** Kürzerer Pfad für mobil (ohne «Startseite») */
   title: string;
@@ -19,7 +20,7 @@ interface Props {
   imageHint?: string;
 }
 
-const { crumbs, title, intro, ctaLabel, ctaHref, image, imageAlt, imageHint } = Astro.props;
+const { crumbs, title, intro, ctaLabel, ctaHref, image, imageAlt, imageHint, imageFit } = Astro.props;
 ---
 
 <section class="topic-hero">
@@ -33,7 +34,7 @@ const { crumbs, title, intro, ctaLabel, ctaHref, image, imageAlt, imageHint } = 
     </div>
   </div>
   <div class="topic-hero__photo">
-    <Photo image={image} alt={imageAlt} hint={imageHint} loading="eager" sizes="(min-width: 900px) 50vw, 100vw" />
+    <Photo image={image} alt={imageAlt} hint={imageHint} fit={imageFit} loading="eager" sizes="(min-width: 900px) 50vw, 100vw" />
   </div>
 </section>
 

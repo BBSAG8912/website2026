@@ -31,8 +31,9 @@ const siblings = topicsOf(topic.section).filter((t) => t.slug !== topic.slug);
     intro={topic.intro}
     ctaLabel={section.ctaLabel}
     ctaHref={section.ctaHref}
-    image={topic.image}
-    imageAlt={topic.imageAlt}
+    image={topic.heroImage ?? topic.image}
+    imageAlt={topic.heroImage ? topic.heroImageAlt : topic.imageAlt}
+    imageFit={topic.heroFit}
     imageHint={topic.imageHint}
   />
 

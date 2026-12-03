@@ -17,6 +17,11 @@ export interface Topic {
   imageHint: string;
   image?: ImageMetadata;
   imageAlt?: string;
+  /** Bild nur für den Seitenkopf (z. B. Logos), Kacheln nutzen weiterhin image/Platzhalter */
+  heroImage?: ImageMetadata;
+  heroImageAlt?: string;
+  /** «contain»: Bild im Seitenkopf ganz auf Weiss zeigen (Logos, Produkte) */
+  heroFit?: 'cover' | 'contain';
   /** Foto auf der Übersichtsseite (sonst image) */
   tileImage?: ImageMetadata;
   /** Foto in «Weitere Themen» auf den anderen Themenseiten (sonst tileImage/image) */
@@ -209,6 +214,9 @@ export const topics: Topic[] = [
     section: 'installateure',
     title: 'Elysator-Produkte',
     imageHint: 'Elysator-Gerät',
+    heroImage: foto('elysator-produkte-logos'),
+    heroImageAlt: 'Logos Elysator, Purotap, Sanol und SorbOx',
+    heroFit: 'contain',
     teaser: 'Elysator-Produkte ab Lager – mit technischem Kundendienst aus Obfelden und Bubikon.',
     intro: 'Als technischer Kundendienst von Elysator haben wir verschiedene Elysator-Produkte am Lager und betreuen sie im Service.',
     steps: steps(),

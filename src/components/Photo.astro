@@ -55,7 +55,18 @@ const {
     object-fit: cover;
   }
 
+  /* Weisses Bild (Logos, Produkte): feiner Rahmen, damit es nicht im Hintergrund verschwindet */
+  .photo--contain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1.5px solid var(--c-border);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
   .photo--contain {
+    border-radius: inherit;
     background: #fff;
   }
 
