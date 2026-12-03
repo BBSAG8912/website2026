@@ -49,6 +49,7 @@ Voraussetzung: Node.js ≥ 22.
 - Felder und Auswahllisten: `src/data/forms.ts`. **Auswahllisten mit leeren Werten** (Boiler-Marken, Bauarten, Lieferoptionen, Solar-Felder) werden bis zur Lieferung als freies Textfeld angezeigt – Werte eintragen, dann erscheint automatisch eine Auswahl.
 - Clientseitige Prüfung: Pflichtfelder, E-Mail, PLZ 4-stellig, Telefon, Zahlen, Baujahr, Uploads (nur Bilder/PDF, max. 5 Dateien à 10 MB). Fehlermeldungen pro Feld, Fokus auf erstes fehlerhaftes Feld.
 - Solar: «Neue Anlage» / «Bestehende Anlage» schaltet die Abschnitte um (ausgeblendete Felder werden nicht gesendet).
+- Ersatzteile bestellen: Block «Gerät» lässt sich mehrfach ausfüllen (max. 10). Felder werden nummeriert (`kommission_1`, `boiler_typ_2`, `fotos_3[]` …), dazu `geraet_anzahl` und `anfrageart=Bestellung`.
 - Spam: Honeypot-Feld `website` (muss leer sein) + reCAPTCHA v2 auf den drei Anfrageformularen.
 - Versand: `POST multipart/form-data` an `PUBLIC_FORM_ENDPOINT` (siehe `.env.example`). Mitgesendet wird `formular` (Name des Formulars). Erwartet HTTP 2xx → Erfolgsmeldung.
 - **Der Endpoint muss serverseitig erneut validieren**, das reCAPTCHA-Token (`g-recaptcha-response`) prüfen, den Honeypot verwerfen und die Mail an berger@boiler-service.ch senden. Ohne Endpoint zeigt das Formular einen Hinweis mit Telefon und E-Mail.

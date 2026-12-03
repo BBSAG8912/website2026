@@ -11,20 +11,52 @@ interface Props {
 
 const { section, idPrefix } = Astro.props;
 const prefix = `${idPrefix}-${section.key}`;
+const rep = section.repeat;
 ---
 
 <div class="fsec" role="group" aria-labelledby={`${prefix}-h`} data-show-when={section.showWhen}>
   <h2 class="fsec__title" id={`${prefix}-h`}>{section.title}</h2>
-  <div class="fsec__grid">
-    {section.fields.map((f) => <Field field={f} idPrefix={prefix} />)}
-    {
-      section.hint && (
-        <p class="fsec__hint">
-          <Copy text={section.hint} />
-        </p>
-      )
-    }
-  </div>
+  {
+    rep ? (
+      <div class="fsec__repeat" data-repeat data-max={rep.max} data-key={section.key}>
+        <input type="hidden" name={`${section.key}_anzahl`} value="1" data-repeat-count />
+        <div class="fsec__items" data-repeat-items>
+          <div class="ritem" role="group" aria-labelledby={`${prefix}-n1-h`} data-repeat-item>
+            <div class="ritem__head">
+              <h3 class="ritem__title" id={`${prefix}-n1-h`}>
+                {rep.itemLabel} <span data-repeat-no>1</span>
+              </h3>
+              <button type="button" class="ritem__remove" data-repeat-remove hidden>
+                Entfernen<span class="visually-hidden"> ({rep.itemLabel} <span data-repeat-no>1</span>)</span>
+              </button>
+            </div>
+            <div class="fsec__grid">
+              {section.fields.map((f) => <Field field={f} idPrefix={`${prefix}-n1`} nameSuffix="_1" />)}
+            </div>
+          </div>
+        </div>
+        <button type="button" class="fsec__add" data-repeat-add>
+          <span class="fsec__add-plus" aria-hidden="true">+</span>
+          {rep.addLabel}
+        </button>
+        <p class="visually-hidden" aria-live="polite" data-repeat-live></p>
+        {section.hint && (
+          <p class="fsec__hint">
+            <Copy text={section.hint} />
+          </p>
+        )}
+      </div>
+    ) : (
+      <div class="fsec__grid">
+        {section.fields.map((f) => <Field field={f} idPrefix={prefix} />)}
+        {section.hint && (
+          <p class="fsec__hint">
+            <Copy text={section.hint} />
+          </p>
+        )}
+      </div>
+    )
+  }
 </div>
 
 <style>
@@ -56,6 +88,129 @@ const prefix = `${idPrefix}-${section.key}`;
     gap: 16px 14px;
   }
 
+  .fsec__repeat {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+  }
+
+  .fsec__items {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .ritem {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ritem + .ritem {
+    padding-top: 28px;
+    border-top: 1.5px solid var(--c-border);
+  }
+
+  .ritem__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    min-height: 36px;
+  }
+
+  .ritem__title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--c-primary);
+  }
+
+  .ritem__remove {
+    border: 0;
+    background: none;
+    padding: 8px 12px;
+    margin-right: -12px;
+    border-radius: var(--r-pill);
+    color: var(--c-text-muted);
+    font: 600 14px var(--font-sans);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  .ritem__remove:hover {
+    color: var(--c-error);
+    background: var(--c-surface-tint);
+  }
+
+  .ritem.is-new {
+    animation: ritem-in 0.45s ease;
+  }
+
+  @keyframes ritem-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+
+  .fsec__add {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 22px 12px 14px;
+    border: 1.5px dashed var(--c-primary);
+    border-radius: var(--r-pill);
+    background: #fff;
+    color: var(--c-primary);
+    font: 600 16px var(--font-sans);
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  @media (hover: hover) {
+    .fsec__add:hover {
+      background: var(--c-primary);
+      color: #fff;
+      border-style: solid;
+    }
+
+    .fsec__add:hover .fsec__add-plus {
+      background: #fff;
+      color: var(--c-primary);
+    }
+  }
+
+  .fsec__add[hidden] {
+    display: none;
+  }
+
+  .fsec__add-plus {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--c-primary);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    line-height: 1;
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ritem.is-new {
+      animation: none;
+    }
+  }
+
   .fsec__hint {
     grid-column: span 6;
     font-size: 14px;
@@ -81,6 +236,17 @@ const prefix = `${idPrefix}-${section.key}`;
 
     .fsec__hint {
       font-size: 13px;
+    }
+
+    .fsec__add {
+      align-self: stretch;
+      justify-content: center;
+      min-height: 52px;
+      font-size: 15px;
+    }
+
+    .ritem__title {
+      font-size: 17px;
     }
   }
 </style>

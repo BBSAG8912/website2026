@@ -29,6 +29,11 @@ export interface SectionDef {
   hint?: string;
   /** Nur zeigen, wenn Auswahl-Kachel diesen Wert hat: «name=wert» */
   showWhen?: string;
+  /**
+   * Block mehrfach ausfüllbar (z. B. mehrere Geräte). Feldnamen erhalten eine Nummer:
+   * boiler_typ_1, boiler_typ_2 …; mitgesendet wird zusätzlich `<key>_anzahl`.
+   */
+  repeat?: { itemLabel: string; addLabel: string; max: number };
 }
 
 export interface ChoiceDef {
@@ -151,9 +156,11 @@ export const partsForm: FormDef = {
       ],
     },
     {
-      key: 'ersatzteil',
-      title: 'Ersatzteil',
+      key: 'geraet',
+      title: 'Ersatzteile',
+      repeat: { itemLabel: 'Gerät', addLabel: 'Weiteres Gerät hinzufügen', max: 10 },
       fields: [
+        { name: 'kommission', label: 'Kommission', span: 6 },
         { name: 'boiler_marke', label: 'Boiler-Marke', type: 'select', options: boilerBrands, span: 2 },
         { name: 'boiler_typ', label: 'Boiler-Typ', span: 2 },
         { name: 'boiler_groesse', label: 'Boiler-Grösse', type: 'number', unit: 'Liter', span: 2 },
@@ -163,6 +170,12 @@ export const partsForm: FormDef = {
         { name: 'optische_merkmale', label: 'Optische Merkmale', span: 6 },
         { name: 'artikel', label: 'Gewünschte Artikel inkl. Anzahl', type: 'textarea', span: 6 },
         { name: 'fotos', label: 'Foto Typenschild / Teil', type: 'file', span: 6 },
+      ],
+    },
+    {
+      key: 'lieferung',
+      title: 'Lieferung',
+      fields: [
         { name: 'lieferung', label: 'Lieferung', type: 'select', options: deliveryOptions, span: 6 },
         { name: 'bemerkungen', label: 'Bemerkungen', type: 'textarea', span: 6 },
       ],

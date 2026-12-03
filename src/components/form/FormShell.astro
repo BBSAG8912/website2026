@@ -377,16 +377,67 @@ const siteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
     });
   }
 
-  function setupFile(input: HTMLInputElement) {
-    const drop = input.closest<HTMLElement>('.field__drop');
-    const list = drop?.querySelector<HTMLElement>('[data-file-list]');
-    const update = () => {
-      if (list) list.textContent = Array.from(input.files ?? []).map((f) => f.name).join(', ');
-      setError(input, checkFiles(input));
+  function updateFile(input: HTMLInputElement) {
+    const list = input.closest('.field__drop')?.querySelector<HTMLElement>('[data-file-list]');
+    if (list) list.textContent = Array.from(input.files ?? []).map((f) => f.name).join(', ');
+    setError(input, checkFiles(input));
+  }
+
+  /**
+   * Wiederholbare Blöcke (z. B. mehrere Geräte): Block 1 wird kopiert, Nummern in
+   * IDs (-n1-) und Feldnamen (_1) angepasst, Werte geleert.
+   */
+  function setupRepeat(rep: HTMLElement) {
+    const items = rep.querySelector<HTMLElement>('[data-repeat-items]')!;
+    const addBtn = rep.querySelector<HTMLButtonElement>('[data-repeat-add]')!;
+    const count = rep.querySelector<HTMLInputElement>('[data-repeat-count]')!;
+    const live = rep.querySelector<HTMLElement>('[data-repeat-live]')!;
+    const max = Number(rep.dataset.max ?? 10);
+    const label = (rep.querySelector('.ritem__title')?.childNodes[0]?.textContent ?? 'Gerät').trim();
+    const template = items.querySelector<HTMLElement>('[data-repeat-item]')!.cloneNode(true) as HTMLElement;
+    const NUM = /-n\d+-/;
+
+    const renumber = () => {
+      const all = Array.from(items.querySelectorAll<HTMLElement>(':scope > [data-repeat-item]'));
+      all.forEach((item, i) => {
+        const n = i + 1;
+        const fix = (v: string) => v.replace(NUM, `-n${n}-`);
+        item.querySelectorAll('[data-repeat-no]').forEach((el) => (el.textContent = String(n)));
+        item.querySelectorAll<HTMLElement>('[id]').forEach((el) => (el.id = fix(el.id)));
+        for (const a of ['for', 'aria-describedby', 'aria-labelledby']) {
+          [item, ...item.querySelectorAll<HTMLElement>(`[${a}]`)].forEach((el) => {
+            const v = el.getAttribute(a);
+            if (v) el.setAttribute(a, fix(v));
+          });
+        }
+        item.querySelectorAll<Control>('[name]').forEach((el) => (el.name = el.name.replace(/_\d+(\[\])?$/, `_${n}$1`)));
+        item.querySelector<HTMLElement>('[data-repeat-remove]')!.hidden = all.length === 1;
+      });
+      count.value = String(all.length);
+      addBtn.hidden = all.length >= max;
     };
-    input.addEventListener('change', update);
-    ['dragenter', 'dragover'].forEach((t) => input.addEventListener(t, () => drop?.classList.add('is-dragover')));
-    ['dragleave', 'drop'].forEach((t) => input.addEventListener(t, () => drop?.classList.remove('is-dragover')));
+
+    addBtn.addEventListener('click', () => {
+      const item = template.cloneNode(true) as HTMLElement;
+      item.classList.add('is-new');
+      items.appendChild(item);
+      renumber();
+      live.textContent = `${label} ${items.children.length} hinzugefügt.`;
+      item.querySelector<HTMLElement>('[data-field]')?.focus();
+    });
+
+    items.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('[data-repeat-remove]');
+      if (!btn) return;
+      const item = btn.closest<HTMLElement>('[data-repeat-item]')!;
+      const no = item.querySelector('[data-repeat-no]')?.textContent;
+      item.remove();
+      renumber();
+      live.textContent = `${label} ${no} entfernt.`;
+      addBtn.focus();
+    });
+
+    renumber();
   }
 
   document.querySelectorAll<HTMLFormElement>('form[data-form]').forEach((form) => {
@@ -396,16 +447,28 @@ const siteKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
 
     syncSections(form);
     form.querySelectorAll<HTMLInputElement>('[data-choice]').forEach((r) => r.addEventListener('change', () => syncSections(form)));
-    form.querySelectorAll<HTMLInputElement>('input[type="file"][data-field]').forEach(setupFile);
+    form.querySelectorAll<HTMLElement>('[data-repeat]').forEach(setupRepeat);
 
-    controls().forEach((c) => {
-      c.addEventListener('blur', () => {
-        if (c.value) setError(c, validate(c));
-      });
-      c.addEventListener('input', () => {
-        if (c.closest('.field')?.classList.contains('has-error')) setError(c, validate(c));
-      });
+    // Ereignisse am Formular abfangen – gilt so auch für später hinzugefügte Felder
+    const isField = (t: EventTarget | null): t is Control => !!(t as HTMLElement | null)?.matches?.('[data-field]');
+    form.addEventListener('focusout', (e) => {
+      const c = e.target;
+      if (isField(c) && c.value && !(c instanceof HTMLInputElement && c.type === 'file')) setError(c, validate(c));
     });
+    form.addEventListener('input', (e) => {
+      const c = e.target;
+      if (isField(c) && c.closest('.field')?.classList.contains('has-error')) setError(c, validate(c));
+    });
+    form.addEventListener('change', (e) => {
+      const c = e.target;
+      if (isField(c) && c instanceof HTMLInputElement && c.type === 'file') updateFile(c);
+    });
+    const drag = (on: boolean) => (e: Event) => {
+      const t = e.target as HTMLElement;
+      if (t.matches?.('.field__file')) t.closest('.field__drop')?.classList.toggle('is-dragover', on);
+    };
+    for (const t of ['dragenter', 'dragover']) form.addEventListener(t, drag(true));
+    for (const t of ['dragleave', 'drop']) form.addEventListener(t, drag(false));
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();

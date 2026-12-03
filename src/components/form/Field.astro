@@ -10,16 +10,18 @@ interface Props {
   field: FieldDef;
   /** Präfix für eindeutige IDs */
   idPrefix: string;
+  /** Zusatz für den Feldnamen bei wiederholbaren Blöcken, z. B. «_1» */
+  nameSuffix?: string;
 }
 
-const { field, idPrefix } = Astro.props;
+const { field, idPrefix, nameSuffix = '' } = Astro.props;
 const id = `${idPrefix}-${field.name}`;
 const errId = `${id}-err`;
 const type = field.type === 'select' && !(field.options && field.options.length) ? 'text' : (field.type ?? 'text');
 const describedBy = errId;
 const common = {
   id,
-  name: field.name,
+  name: `${field.name}${nameSuffix}`,
   required: field.required || undefined,
   autocomplete: field.autocomplete,
   'aria-describedby': describedBy,
@@ -55,8 +57,7 @@ const common = {
           accept={uploadRules.accept}
           data-max-files={uploadRules.maxFiles}
           data-max-mb={uploadRules.maxFileMb}
-          {...common}
-          name={`${field.name}[]`}
+          {...{ ...common, name: `${field.name}${nameSuffix}[]` }}
         />
         <span class="field__drop-text" aria-hidden="true">
           <span class="d">Datei hierher ziehen oder auswählen</span>
