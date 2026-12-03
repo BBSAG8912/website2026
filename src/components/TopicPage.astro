@@ -40,9 +40,15 @@ const siblings = topicsOf(topic.section).filter((t) => t.slug !== topic.slug);
   <div class="tile-grid">
     {topic.steps.map((s, i) => <StepTile n={i + 1} title={s.title} text={s.text} />)}
   </div>
-  <div class="tile-grid">
-    {topic.blocks.map((b) => <TextTile title={b.title} text={b.text} />)}
-  </div>
+  {
+    topic.blocks.length > 0 && (
+      <div class="tile-grid">
+        {topic.blocks.map((b) => (
+          <TextTile title={b.title} text={b.text} />
+        ))}
+      </div>
+    )
+  }
 
   {
     topic.feature && (

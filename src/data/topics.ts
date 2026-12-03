@@ -165,12 +165,17 @@ export const topics: Topic[] = [
         text: 'Wir versenden die Ersatzteile per PostPac Priority oder auf Wunsch per Express. Bestellungen, die bis 8.00 Uhr eingehen, bearbeiten wir noch am selben Tag, spätere am Folgetag.',
       },
     ],
-    blocks: [
-      { title: 'Für alle Boiler', text: 'Wir führen Ersatzteile für alle Boiler.' },
-      { title: 'Sonderanfertigungen', text: 'Ist ein Teil nicht ab Lager erhältlich, fragen wir eine Sonderanfertigung für Sie an.' },
-      { title: '[Abschnitt 3]', text: '[2–3 Sätze]' },
+    blocks: [],
+    faqs: [
+      {
+        q: 'Führt ihr Ersatzteile für alle Marken?',
+        a: 'Ja, wir führen Ersatzteile für sämtliche Boiler: Dichtungen, Magnesiumschutzanoden, Heizelemente, Thermostate und vieles mehr.',
+      },
+      {
+        q: 'Erstellt ihr Sonderanfertigungen?',
+        a: 'Ja. Ist ein Teil nicht ab Lager erhältlich, klären wir eine Sonderanfertigung für Sie ab. Senden Sie uns dazu möglichst genaue Angaben – zum Beispiel Masse sowie Fotos des Teils und des Typenschilds – über das Bestellformular, oder rufen Sie uns an.',
+      },
     ],
-    faqs: faqs(),
   },
   {
     slug: 'boiler-verkauf',
