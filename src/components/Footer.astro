@@ -89,6 +89,7 @@ const tiles = [
                           Kontaktformular <span aria-hidden="true">→</span>
                         </a>
                       </div>
+                      <a class="ftile__cover" href={routes.contact} aria-label="Zur Kontaktseite" />
                       <div class="ftile__addresses">
                         {company.locations.map((l) => (
                           <address>
@@ -142,6 +143,7 @@ const tiles = [
   }
 
   .ftile {
+    position: relative;
     flex: 1 1 0;
     min-width: 0;
     height: 260px;
@@ -258,9 +260,28 @@ const tiles = [
     flex-wrap: wrap;
   }
 
+  /* Ganze Kontakt-Kachel führt zur Kontaktseite; Telefon und Formular-Link liegen darüber */
+  .ftile__cover {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .ftile__cover:focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 3px;
+  }
+
+  .ftile__contact a {
+    position: relative;
+    z-index: 2;
+  }
+
   .ftile__contact {
     display: flex;
     flex-direction: column;
+    align-items: flex-start; /* Links nur so breit wie ihr Text */
     gap: 6px;
     font-size: 16px;
     font-weight: 600;
@@ -353,6 +374,10 @@ const tiles = [
 
   /* ---------- Mobil: Akkordeon ---------- */
   @media (max-width: 899.98px) {
+    .ftile__cover {
+      display: none;
+    }
+
     .footer--tight {
       padding-top: 8px;
     }
