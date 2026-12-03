@@ -158,9 +158,12 @@ export const topics: Topic[] = [
     teaser: 'Ersatzteile für alle Boiler – und Sonderanfertigungen auf Anfrage.',
     intro: 'Wir führen Ersatzteile für alle Boiler und fertigen auf Anfrage auch Sonderanfertigungen. Unser Team berät Sie gerne.',
     steps: [
-      { title: 'Anfrage senden', text: 'Über das Ersatzteil-Formular, per E-Mail oder telefonisch unter 044 762 40 00.' },
-      { title: '[Schritt]', text: '[1 Satz]' },
-      { title: '[Schritt]', text: '[1 Satz]' },
+      { title: 'Bestellung senden', text: 'Über das Ersatzteil-Formular, per E-Mail oder telefonisch unter 044 762 40 00.' },
+      { title: 'Wir prüfen Ihre Bestellung', text: 'Wir kontrollieren Ihre Angaben und melden uns bei Ihnen, falls noch Fragen offen sind.' },
+      {
+        title: 'Schneller Versand',
+        text: 'Wir versenden die Ersatzteile per PostPac Priority oder auf Wunsch per Express. Bestellungen, die bis 8.00 Uhr eingehen, bearbeiten wir noch am selben Tag, spätere am Folgetag.',
+      },
     ],
     blocks: [
       { title: 'Für alle Boiler', text: 'Wir führen Ersatzteile für alle Boiler.' },
