@@ -62,6 +62,14 @@ const Heading = headingLevel;
 
   .step__body {
     margin-top: auto;
+  }
+
+  /* «So läuft es ab»: Text oben bündig direkt unter der Nummer */
+  .step--primary .step__body {
+    margin-top: 0;
+  }
+
+  .step__body {
     display: flex;
     flex-direction: column;
     gap: 12px;
