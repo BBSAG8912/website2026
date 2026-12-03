@@ -88,7 +88,8 @@ const siblings = topicsOf(topic.section).filter((t) => t.slug !== topic.slug);
         title: s.title,
         text: s.teaser,
         image: s.relatedImage ?? s.tileImage ?? s.image,
-        imageAlt: s.imageAlt,
+        imageAlt: s.relatedImage && s.heroImage === s.relatedImage ? s.heroImageAlt : s.imageAlt,
+        imageFit: s.relatedFit,
         imageHint: s.imageHint,
         cta: { label: 'Zum Thema', href: topicHref(s) },
       }))}

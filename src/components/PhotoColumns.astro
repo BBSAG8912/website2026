@@ -27,6 +27,8 @@ export interface ColumnItem {
   imageAlt?: string;
   /** Beschreibung des gewünschten Fotos (Platzhalter) */
   imageHint?: string;
+  /** «contain»: Bild (z. B. Logos) ganz auf Weiss im oberen Teil der Kachel zeigen */
+  imageFit?: 'cover' | 'contain';
   links?: ColumnLink[];
   cta?: ColumnLink;
 }
@@ -85,8 +87,8 @@ const cols = items.map((it, i) => ({
 >
   {
     cols.map((c) => (
-      <li class:list={['col', { 'is-open': fixed }]} data-col>
-        <Photo image={c.image} alt={c.imageAlt} hint={c.imageHint} sizes={sizes} loading={eagerImages ? 'eager' : 'lazy'} />
+      <li class:list={['col', { 'is-open': fixed, 'col--logo': c.imageFit === 'contain' && c.image }]} data-col>
+        <Photo image={c.image} alt={c.imageAlt} hint={c.imageHint} fit={c.imageFit} sizes={sizes} loading={eagerImages ? 'eager' : 'lazy'} />
         <div class="col__body">
           <Heading class="col__heading">
             {fixed ? (
@@ -142,6 +144,97 @@ const cols = items.map((it, i) => ({
 </ul>
 
 <style>
+  /* ---------- Logo-Kachel (Bild «contain»): hell, dunkle Schrift, Logos oben ---------- */
+  .cols .col--logo {
+    background: #fff;
+    box-shadow: inset 0 0 0 1.5px var(--c-border);
+  }
+
+  .col--logo :global(.photo) {
+    background: transparent;
+  }
+
+  .col--logo :global(.photo__img) {
+    height: 60%;
+    padding: 28px 28px 0;
+    transition: height var(--dur-expand) var(--ease-expand);
+  }
+
+  .col--logo.is-open :global(.photo__img) {
+    height: 40%;
+  }
+
+  .col--logo :global(.photo--contain::after) {
+    display: none;
+  }
+
+  .col--logo .col__body,
+  .col--logo .col__head {
+    background: none;
+    color: var(--c-ink);
+    text-shadow: none;
+  }
+
+  .col--logo .col__title {
+    color: var(--c-ink);
+  }
+
+  .col--logo .col__text {
+    color: var(--c-text-muted);
+  }
+
+  .col--logo .col__links a {
+    color: var(--c-ink);
+    border-top-color: var(--c-border);
+  }
+
+  .col--logo .col__cta {
+    background: var(--c-primary);
+    color: #fff;
+  }
+
+  .col--logo .col__cta:hover {
+    background: var(--c-primary-hover);
+    color: #fff;
+  }
+
+  .col--logo .col__icon {
+    background: var(--c-surface-tint);
+    color: var(--c-primary);
+  }
+
+  .col--logo .col__head:focus-visible {
+    outline-color: var(--c-primary);
+  }
+
+  .col--logo .col__cta:focus-visible,
+  .col--logo .col__links a:focus-visible {
+    outline-color: var(--c-primary);
+  }
+
+  @media (max-width: 899.98px) {
+    .col--logo .col__head {
+      min-height: calc(var(--h-m) + 90px);
+    }
+
+    .col--logo :global(.photo__img) {
+      height: 150px;
+      padding: 18px 18px 0;
+    }
+
+    .col--logo .col__panel {
+      background: #fff;
+    }
+
+    .cols[data-cols] .col--logo.is-open .col__head {
+      min-height: calc(var(--h-m) + 90px);
+    }
+
+    .col--logo.is-open :global(.photo__img) {
+      height: 150px;
+    }
+  }
+
   .cols {
     list-style: none;
     margin: 0;

@@ -26,6 +26,8 @@ export interface Topic {
   tileImage?: ImageMetadata;
   /** Foto in «Weitere Themen» auf den anderen Themenseiten (sonst tileImage/image) */
   relatedImage?: ImageMetadata;
+  /** «contain»: Bild in «Weitere Themen» ganz zeigen (Logos) */
+  relatedFit?: 'cover' | 'contain';
   steps: { title: string; text: string }[];
   blocks: { title: string; text: string }[];
   faqs: { q: string; a: string }[];
@@ -217,6 +219,8 @@ export const topics: Topic[] = [
     heroImage: foto('elysator-produkte-logos'),
     heroImageAlt: 'Logos Elysator, Purotap, Sanol und SorbOx',
     heroFit: 'contain',
+    relatedImage: foto('elysator-produkte-logos'),
+    relatedFit: 'contain',
     teaser: 'Elysator-Produkte ab Lager – mit technischem Kundendienst aus Obfelden und Bubikon.',
     intro: 'Als technischer Kundendienst von Elysator haben wir verschiedene Elysator-Produkte am Lager und betreuen sie im Service.',
     steps: steps(),
